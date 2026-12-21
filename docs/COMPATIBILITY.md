@@ -61,3 +61,6 @@ Node mocked behavioral tests and PHP lint are automated; GitHub workflow also de
 
 - PASS: GitHub Actions run 50907456742: all five PHP jobs and both WordPress Playground activation smoke jobs passed. Official Plugin Check activated Elementor 4.4.4 and reported only the previously missing Tested up to header.
 - PASS: actual authenticated HTTP multipart PNG upload from Chromium into real WordPress 7.2 / Elementor 4.4.4 / PHP 8.3, returning a WordPress attachment ID, uploads URL and correct 64 × 32 dimensions. Physical clipboard, repeater controls and saved-page persistence still need validation.
+
+- PASS (visual evidence): real Chromium, WordPress 7.2, Elementor 4.4.4, PHP 8.3. A browser-generated PNG ClipboardEvent in the actual TinyMCE visual field produced the red test image both in the field and the Elementor live preview. The response-matching assertion timed out; saved-page persistence and physical OS clipboard remain unverified.
+- PASS: final GitHub Actions run 50908859617, all eight jobs including official Plugin Check. https://github.com/itechbg/itech-elementor-clipboard/actions/runs/50908859617

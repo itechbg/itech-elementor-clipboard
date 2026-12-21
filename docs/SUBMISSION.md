@@ -1,8 +1,12 @@
 # WordPress.org submission checklist
 
 Candidate display name: iTech Clipboard Image Paste for Elementor
-Requested slug: itech-elementor-clipboard (subject to WordPress.org availability and review).
+Assigned slug: itech-elementor-clipboard (subject to final review).
 Version: 1.1.0.
+
+## Submission status
+
+Submitted to WordPress.org on December 21, 2026 (directory date). Status: Awaiting Review. The automated upload scan passed. The initial name-derived slug produced text-domain mismatch notices; the directory accepted a subsequent correction to itech-elementor-clipboard, matching the source text domain. The plugin is not yet approved or listed.
 
 ## Before submission
 
