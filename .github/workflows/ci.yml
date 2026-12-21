@@ -1,0 +1,52 @@
+name: Plugin checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.4', '8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: php -l itech-elementor-clipboard.php
+      - run: node --check assets/itech-ecp-editor.js && node --test tests/clipboard.test.cjs
+      - run: python3 scripts/build.py
+  plugin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build.py && unzip -q dist/*.zip -d build
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: './build/itech-elementor-clipboard'
+          wp-version: '7.2'
+  playground-smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - wp: '7.1.5'
+            elementor: '4.3.5'
+            php: '8.2'
+          - wp: '7.2'
+            elementor: '4.4.3'
+            php: '8.3'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --prefix "$RUNNER_TEMP/playground" --no-audit --no-fund @wp-playground/cli@3.1.71
+      - run: WP_PLAYGROUND_CLI="$RUNNER_TEMP/playground/node_modules/.bin/wp-playground-cli" bash scripts/playground-smoke.sh ${{ matrix.wp }} ${{ matrix.elementor }} ${{ matrix.php }}

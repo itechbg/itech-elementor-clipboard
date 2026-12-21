@@ -1,0 +1,16 @@
+#itech-ecp-notice {
+	position: fixed;
+	bottom: 24px;
+	right: 24px;
+	z-index: 2147483647;
+	max-width: min(420px, calc(100vw - 48px));
+	padding: 12px 18px;
+	border-radius: 6px;
+	color: #fff;
+	background: #173e38;
+	font: 14px/1.5 system-ui, sans-serif;
+	box-shadow: 0 4px 20px #0004;
+	pointer-events: none;
+}
+#itech-ecp-notice.itech-ecp-error { background: #a62935; }
+#itech-ecp-notice[hidden] { display: none; }

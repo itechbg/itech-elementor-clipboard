@@ -1,0 +1,6 @@
+/dist/
+/node_modules/
+/.wp-env.override.json
+*.zip
+*.log
+.env
