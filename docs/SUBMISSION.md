@@ -6,9 +6,9 @@ Version: 1.1.0.
 
 ## Before submission
 
-- Confirm the WordPress.org account registered as itechbg using company email. Email verification and password setup are pending.
+- Confirm the WordPress.org account registered as itechbg using company email. Email verification was confirmed by the account owner.
 - The registration form accepted username itechbg; ensure activation is complete before submitting. If WordPress.org assigns a different username, correct Contributors in readme.txt.
-- Complete COMPATIBILITY.md live matrix and add Tested up to: 7.2 only when verified.
+- WordPress 7.2 activation and authenticated media upload verified; Tested up to: 7.2 included. Continue the remaining manual browser matrix, especially physical clipboard and repeater widgets.
 - Validate readme at https://wordpress.org/plugins/developers/readme-validator/
 - Install Plugin Check from https://wordpress.org/plugins/plugin-check/ and run against the built plugin. Resolve applicable errors and review warnings.
 - Build ZIP using python3 scripts/build.py. Inspect the resulting archive for unintended files or credentials.

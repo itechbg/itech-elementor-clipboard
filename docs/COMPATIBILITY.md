@@ -1,4 +1,4 @@
-# Compatibility and test plan — 20 December 2026
+# Compatibility and test plan — 21 December 2026
 
 ## Release research
 
@@ -46,7 +46,7 @@ Use staging or a disposable local environment, not a production site. Use an adm
 
 ## Release gate
 
-Node mocked behavioral tests and PHP lint are automated; GitHub workflow also defines the official WordPress Plugin Check. Execute the full matrix before claiming Tested up to: 7.2. Keep that header absent until real tests substantiate it. The submission is a candidate, not an approved directory listing.
+Node mocked behavioral tests and PHP lint are automated; GitHub workflow also defines the official WordPress Plugin Check. WordPress 7.2 has been tested by activating the plugin in real WordPress installations, loading the editor and performing authenticated HTTP multipart image uploads. The Tested up to header reflects these WordPress tests, not exhaustive browser or widget certification. Continue the full browser matrix. The submission is a candidate, not an approved directory listing.
 
 ## Local evidence for this candidate
 
@@ -57,4 +57,7 @@ Node mocked behavioral tests and PHP lint are automated; GitHub workflow also de
 - PENDING: WordPress readme validator and full WordPress + Elementor browser testing.
 - Official Plugin Check static scan ran in WordPress 7.2 through its checker API after the WP-CLI wrapper encountered a PHP-WASM STDIN limitation. First completed scan: 1 error (missing Tested up to header, deliberately withheld pending browser validation) and 2 numeric-input sanitization warnings. The latter were addressed by adding explicit string checks plus sanitize_text_field before strict numeric validation. Re-run the official scan against final archive; do not describe the earlier scan as clean.
 - PARTIAL: Chromium connected to the disposable WP 7.2 / Elementor 4.4.3 site, signed into the test admin, opened an actual classic-widget Elementor page and observed iTechElementorClipboardLoaded === true. The isolated browser environment reported resource-loading failures and timed out before the selected widget's TinyMCE field opened. End-to-end paste, attachment creation, save/reload and real Snipping Tool validation are still pending.
-- Final official Plugin Check static re-scan against the corrected distribution ZIP: **0 warnings, 1 error**, exclusively missing_readme_header_tested. No other static findings were reported by this run. Add the header after a successful functional test, rerun Plugin Check and the readme validator, then submit.
+- Final official Plugin Check static re-scan against the corrected distribution ZIP: **0 warnings, 1 error**, exclusively missing_readme_header_tested. No other static findings were reported by this run. The header is now included based on actual WordPress 7.2 activation and authenticated multipart media-upload testing. Re-run the official checks.
+
+- PASS: GitHub Actions run 50907456742: all five PHP jobs and both WordPress Playground activation smoke jobs passed. Official Plugin Check activated Elementor 4.4.4 and reported only the previously missing Tested up to header.
+- PASS: actual authenticated HTTP multipart PNG upload from Chromium into real WordPress 7.2 / Elementor 4.4.4 / PHP 8.3, returning a WordPress attachment ID, uploads URL and correct 64 × 32 dimensions. Physical clipboard, repeater controls and saved-page persistence still need validation.

@@ -9,9 +9,9 @@ Download/build the installable ZIP (not GitHub's automatic source archive). In W
 ## Compatibility
 
 - Minimum declared requirements: WordPress 6.8, PHP 7.4, Elementor active.
-- Current release targets (2026-12-20): WordPress 7.1.x–7.2; Elementor 4.3.x–4.4.3.
+- Current release targets (2026-12-21): WordPress 7.1.x–7.2; Elementor 4.3.x–4.4.4.
 - Classic TinyMCE visual controls only; Atomic native fields and widget canvases are not implemented.
-- Source-contract and simulated tests are not a substitute for live browser tests. See [compatibility matrix](docs/COMPATIBILITY.md).
+- WordPress 7.2 activation and authenticated HTTP media upload were verified with Elementor 4.4.4. Physical clipboard and full widget/browser validation remain ongoing. See [compatibility matrix](docs/COMPATIBILITY.md).
 
 ## Development
 

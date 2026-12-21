@@ -2,6 +2,7 @@
 Contributors: itechbg
 Tags: elementor, clipboard, screenshot, media, image
 Requires at least: 6.8
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.1.0
 License: GPLv2 or later
@@ -24,7 +25,7 @@ The plugin uploads the image to your site's Media Library and inserts a normal i
 
 This is an independent add-on. It is not affiliated with or endorsed by Elementor.
 
-Compatibility targets WordPress 7.1 and 7.2 and Elementor 4.3 and 4.4, including existing classic widgets. Native Atomic editor elements, nested-widget canvases and the HTML/Code tab are not currently supported as direct paste destinations. Live end-to-end testing against these releases is required before declaring the tested compatibility version.
+Compatibility targets WordPress 7.1 and 7.2 and Elementor 4.3 and 4.4, including existing classic widgets. Native Atomic editor elements, nested-widget canvases and the HTML/Code tab are not currently supported as direct paste destinations. WordPress 7.2 activation and authenticated image upload have been tested with Elementor 4.4.4. Physical clipboard testing across operating systems and all widget combinations remains ongoing.
 
 == Installation ==
 
