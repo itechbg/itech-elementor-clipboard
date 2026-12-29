@@ -68,3 +68,5 @@ Node mocked behavioral tests and PHP lint are automated; GitHub workflow also de
 ## 1.2.0 expanded test matrix (2026-12-30)
 
 The CI matrix adds WordPress 6.5.15, 6.6.12, 6.7.12, 6.8.13, 6.9.12 and 7.0.9, with Elementor 3.25.5, 3.30.0, 3.32.0, 3.35.0 and 4.3.5. Retains the 7.1.5 and 7.2 combinations. These are isolated activation, hook, enqueue and real WordPress Bulgarian gettext smoke tests, not exhaustive end-to-end browser tests. Consult the green CI run for actual results; use up-to-date patched versions on public sites. No native Atomic direct paste support is claimed.
+
+All fourteen jobs passed on 1.2.0: [CI run 52628987722](https://github.com/itechbg/itech-elementor-clipboard/actions/runs/52628987722). The WordPress.org SVN release completed successfully: [release run 52629675143](https://github.com/itechbg/itech-elementor-clipboard/actions/runs/52629675143). The public directory displayed 1.2.0 and WordPress 6.5 or higher on December 30, 2026.

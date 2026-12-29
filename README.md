@@ -4,14 +4,18 @@ A lightweight independent WordPress add-on that lets editors paste a screenshot 
 
 ## Install
 
-Download/build the installable ZIP (not GitHub's automatic source archive). In WordPress go to **Plugins → Add New → Upload Plugin**, activate it, open Elementor and reload the editor. See [User manual](docs/USER-MANUAL.md).
+Install directly from [WordPress.org](https://wordpress.org/plugins/itech-elementor-clipboard/) or download/build the installable ZIP (not GitHub's automatic source archive). In WordPress go to **Plugins → Add New → Upload Plugin**, activate it, open Elementor and reload the editor. See [User manual](docs/USER-MANUAL.md).
 
 ## Compatibility
 
-- Minimum declared requirements: WordPress 6.8, PHP 7.4, Elementor active.
-- Current release targets (2026-12-21): WordPress 7.1.x–7.2; Elementor 4.3.x–4.4.4.
+- Minimum declared requirements: WordPress 6.5, PHP 7.4, Elementor active.
+- Version 1.2.0: tested activation and editor integration on WordPress 6.5–7.2 with selected Elementor 3.25.5–4.4.3 releases. Exact combinations are listed in the compatibility matrix.
 - Classic TinyMCE visual controls only; Atomic native fields and widget canvases are not implemented.
 - WordPress 7.2 activation and authenticated HTTP media upload were verified with Elementor 4.4.4. Physical clipboard and full widget/browser validation remain ongoing. See [compatibility matrix](docs/COMPATIBILITY.md).
+
+## Languages
+
+English plus bundled Bulgarian, German, French, Spanish, Italian, Brazilian Portuguese, Polish and Romanian editor messages. WordPress.org listing translations require separate community approval.
 
 ## Development
 
@@ -21,6 +25,7 @@ No runtime dependencies beyond WordPress and Elementor; JavaScript is readable a
 node --check assets/itech-ecp-editor.js
 node --test tests/clipboard.test.cjs
 php -l itech-elementor-clipboard.php
+python3 scripts/localize.py
 python3 scripts/build.py
 ```
 
