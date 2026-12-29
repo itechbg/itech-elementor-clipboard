@@ -1,5 +1,6 @@
 """Build only distribution files, under the canonical plugin slug."""
 import pathlib, re, zipfile
+from localize import generate
 root = pathlib.Path(__file__).resolve().parents[1]
 slug = 'itech-elementor-clipboard'
 php = root / (slug + '.php')
@@ -12,6 +13,8 @@ files = [php, readme, root/'LICENSE', root/'assets/itech-ecp-editor.js', root/'a
 with zipfile.ZipFile(output, 'w', compression=zipfile.ZIP_DEFLATED) as z:
     for f in files:
         z.write(f, slug + '/' + f.relative_to(root).as_posix())
+    for name, data in generate().items():
+        z.writestr(slug + '/languages/' + name, data)
 with zipfile.ZipFile(output) as z:
     assert z.testzip() is None
 print(output)

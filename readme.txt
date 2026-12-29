@@ -1,20 +1,24 @@
 === iTech Clipboard Image Paste for Elementor ===
 Contributors: itechbg
-Tags: elementor, clipboard, screenshot, media, image
-Requires at least: 6.8
+Tags: elementor, paste, image paste, clipboard, screenshot
+Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Paste screenshots into Elementor visual content fields and automatically save them to your WordPress Media Library.
+Copy and paste images into Elementor with Ctrl+V or Cmd+V. Paste screenshots from the clipboard and save to Media Library automatically.
 
 == Description ==
 
-Capture a screenshot with Windows Snipping Tool or copy an image from another application, then paste it into an Elementor visual content field.
+**Paste images directly into Elementor from your clipboard.** Copy a screenshot with Windows Snipping Tool (Win+Shift+S), macOS screenshot tools or another application, click a supported Elementor Visual content field, and press Ctrl+V or Command+V.
 
-The plugin uploads the image to your site's Media Library and inserts a normal image attachment URL at the cursor. No manual file saving or base64 image content is necessary.
+This free WordPress image paste plugin automatically uploads the clipboard image to your Media Library and inserts it at the text cursor. Skip saving screenshots to your computer, opening the media uploader and selecting the file by hand.
+
+If you already use a clipboard image paste plugin in the WordPress editor but need the same workflow in Elementor, this independent add-on is designed specifically for classic Elementor visual content fields.
+
+= What you can do =
 
 * Designed for the classic TinyMCE-powered Elementor Text Editor, Tabs, Accordion and Toggle content fields.
 * Works with supported third-party Elementor WYSIWYG controls using the same editor integration.
@@ -25,7 +29,11 @@ The plugin uploads the image to your site's Media Library and inserts a normal i
 
 This is an independent add-on. It is not affiliated with or endorsed by Elementor.
 
-Compatibility targets WordPress 7.1 and 7.2 and Elementor 4.3 and 4.4, including existing classic widgets. Native Atomic editor elements, nested-widget canvases and the HTML/Code tab are not currently supported as direct paste destinations. WordPress 7.2 activation and authenticated image upload have been tested with Elementor 4.4.4. Physical clipboard testing across operating systems and all widget combinations remains ongoing.
+Compatibility covers the classic TinyMCE-based editor in tested Elementor 3.x and 4.x releases. Use current security-patched WordPress and Elementor versions, and consult the compatibility matrix in the public GitHub repository for exact tested combinations. Native Atomic editor elements, nested-widget canvases and the HTML/Code tab are not currently supported as direct paste destinations. WordPress 7.2 activation and authenticated image upload have been tested with Elementor 4.4.4. Physical clipboard testing across operating systems and all widget combinations remains ongoing.
+
+= Languages =
+
+English is the default. Bundled editor messages are available in Bulgarian, German, French, Spanish, Italian, Brazilian Portuguese, Polish and Romanian. WordPress automatically uses the administrator’s configured language. Community translations of the plugin directory listing are managed separately at translate.wordpress.org.
 
 == Installation ==
 
@@ -37,6 +45,14 @@ Compatibility targets WordPress 7.1 and 7.2 and Elementor 4.3 and 4.4, including
 6. Wait for the upload confirmation, then click Update or Publish.
 
 == Frequently Asked Questions ==
+
+= How do I paste an image from the clipboard into Elementor? =
+
+Copy a screenshot or image, click the Visual content field inside a supported classic widget, then press Ctrl+V on Windows or Command+V on macOS. The plugin uploads the image and inserts it automatically. No HTML code or manual file upload is needed.
+
+= I use The Paste or another clipboard paste plugin in WordPress. Does this do the same in Elementor? =
+
+This plugin provides a similar copy-and-paste workflow for supported Elementor visual content fields. It is an independent add-on, not an official integration with or replacement for The Paste or other plugins. If two clipboard handlers conflict, use just one handler in the editor.
 
 = Does this support Elementor Pro? =
 
@@ -71,6 +87,11 @@ New images start with an empty alt attribute. If the screenshot conveys informat
 Refresh Elementor, select Visual mode, and confirm the account can upload images. Disable conflicting paste plugins temporarily. Check DevTools Network for the itech_ecp_upload POST request. Do not share session cookies, nonces or confidential screenshots in public support reports.
 
 == Changelog ==
+
+= 1.2.0 =
+* Improved copy-and-paste discovery, setup guidance and relevant directory tags.
+* Bundled eight editor interface translations with English fallback.
+* Expanded compatibility matrix for earlier WordPress and Elementor versions.
 
 = 1.1.0 =
 * Hardened document-specific nonce verification, permission and image MIME validation.

@@ -1,0 +1,63 @@
+name: Publish tested 1.2.0 to WordPress.org
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_release:
+        description: "Publish v1.2.0 publicly after successful CI"
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: wordpress-org-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && inputs.confirm_release
+    runs-on: ubuntu-latest
+    environment: wordpress-org
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Require successful CI for this exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&status=success" --jq '.total_count' | grep -Eq '^[1-9][0-9]*$'
+      - name: Build and verify package
+        run: |
+          set -euo pipefail
+          python3 scripts/localize.py
+          node --test tests/clipboard.test.cjs
+          python3 scripts/build.py
+          unzip -q dist/itech-elementor-clipboard-1.2.0.zip -d "$RUNNER_TEMP/wp-package"
+      - name: Prepare SVN client
+        run: |
+          if ! command -v svn >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends subversion
+          fi
+      - name: Commit trunk and new immutable tag
+        env:
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$SVN_PASSWORD"
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          url='https://plugins.svn.wordpress.org/itech-elementor-clipboard'
+          svn checkout --non-interactive --no-auth-cache "$url" "$work/repo"
+          cd "$work/repo"
+          test -d tags/1.1.0 && test ! -e tags/1.2.0
+          grep -Fx 'Stable tag: 1.1.0' trunk/readme.txt
+          cp -a "$RUNNER_TEMP/wp-package/itech-elementor-clipboard/." trunk/
+          svn add --force trunk
+          svn copy trunk tags/1.2.0
+          svn status
+          printf '%s\n' "$SVN_PASSWORD" | env -u SVN_PASSWORD svn commit --non-interactive --no-auth-cache --username itechbg --password-from-stdin -m "Release iTech Clipboard Image Paste for Elementor 1.2.0"
+          unset SVN_PASSWORD
+          svn list "$url/tags/1.2.0"

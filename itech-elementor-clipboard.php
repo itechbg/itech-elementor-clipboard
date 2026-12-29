@@ -1,21 +1,31 @@
 <?php
 /**
  * Plugin Name: iTech Clipboard Image Paste for Elementor
- * Description: Paste screenshots into Elementor visual (TinyMCE) controls and save them in the Media Library.
- * Version: 1.1.0
+ * Description: Copy and paste images and screenshots into Elementor visual fields with Ctrl+V or Command+V. Save automatically to Media Library.
+ * Version: 1.2.0
  * Author: iTech
  * Author URI: https://itech.bg/
- * Requires at least: 6.8
+ * Requires at least: 6.5
  * Requires PHP: 7.4
  * Requires Plugins: elementor
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: itech-elementor-clipboard
+ * Domain Path: /languages
  *
  * @package ITech_Elementor_Clipboard
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/**
+ * Register the bundled translations; WordPress.org language packs take priority.
+ */
+function itech_ecp_load_translations() {
+	// Bundled fallback catalogs are useful even before directory translations are approved.
+	load_plugin_textdomain( 'itech-elementor-clipboard', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+}
+add_action( 'init', 'itech_ecp_load_translations' );
 
 /**
  * Read a positive document ID from a scalarly supplied request parameter.
@@ -47,8 +57,8 @@ function itech_ecp_enqueue() {
 		return;
 	}
 
-	wp_enqueue_style( $handle, plugins_url( 'assets/itech-ecp-editor.css', __FILE__ ), array(), '1.1.0' );
-	wp_enqueue_script( $handle, plugins_url( 'assets/itech-ecp-editor.js', __FILE__ ), array(), '1.1.0', true );
+	wp_enqueue_style( $handle, plugins_url( 'assets/itech-ecp-editor.css', __FILE__ ), array(), '1.2.0' );
+	wp_enqueue_script( $handle, plugins_url( 'assets/itech-ecp-editor.js', __FILE__ ), array(), '1.2.0', true );
 	wp_localize_script(
 		$handle,
 		'iTechElementorClipboard',

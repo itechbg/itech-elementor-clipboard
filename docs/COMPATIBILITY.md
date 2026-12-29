@@ -64,3 +64,7 @@ Node mocked behavioral tests and PHP lint are automated; GitHub workflow also de
 
 - PASS (visual evidence): real Chromium, WordPress 7.2, Elementor 4.4.4, PHP 8.3. A browser-generated PNG ClipboardEvent in the actual TinyMCE visual field produced the red test image both in the field and the Elementor live preview. The response-matching assertion timed out; saved-page persistence and physical OS clipboard remain unverified.
 - PASS: final GitHub Actions run 50908859617, all eight jobs including official Plugin Check. https://github.com/itechbg/itech-elementor-clipboard/actions/runs/50908859617
+
+## 1.2.0 expanded test matrix (2026-12-30)
+
+The CI matrix adds WordPress 6.5.15, 6.6.12, 6.7.12, 6.8.13, 6.9.12 and 7.0.9, with Elementor 3.25.5, 3.30.0, 3.32.0, 3.35.0 and 4.3.5. Retains the 7.1.5 and 7.2 combinations. These are isolated activation, hook, enqueue and real WordPress Bulgarian gettext smoke tests, not exhaustive end-to-end browser tests. Consult the green CI run for actual results; use up-to-date patched versions on public sites. No native Atomic direct paste support is claimed.

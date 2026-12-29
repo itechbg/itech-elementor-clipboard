@@ -10,3 +10,9 @@
 ## 1.0.0
 
 - Initial prototype for pasting images into Elementor classic visual controls.
+
+## 1.2.0
+
+- Improved plugin directory description and search terminology.
+- Added bundled gettext catalogs for eight languages.
+- Expanded isolated WordPress/Elementor compatibility test coverage.

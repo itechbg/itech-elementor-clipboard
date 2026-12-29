@@ -4,3 +4,5 @@
 *.zip
 *.log
 .env
+
+__pycache__/
